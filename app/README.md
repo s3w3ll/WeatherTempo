@@ -90,11 +90,12 @@ but holds the iOS update back, so new JS never reaches an ipa that can't run it.
 The 7-day free-Apple-ID re-sign still applies; OTA doesn't change that.
 
 ### Temporary: installs next to the Swift app
-`app.json` uses bundle id `nz.sewell.weathertempo.expo` and name "WT Expo" so
-this build does not replace the Swift app while we migrate.
+`app.json` uses bundle id `nz.sewell.weathertempo.expo` so this build does not
+replace the Swift app while we migrate. (Both show as "WeatherTempo" on the Home
+screen; the bundle id is what keeps them apart.)
 
 ## Cutover checklist (when the Expo app replaces everything)
-- [ ] `app.json`: `ios.bundleIdentifier` → `nz.sewell.weathertempo`, `ios.infoPlist.CFBundleDisplayName` → `WeatherTempo`; that's a native change, so bump `runtimeVersion` and `npm run native:record`
+- [ ] `app.json`: `ios.bundleIdentifier` → `nz.sewell.weathertempo`; that's a native change, so bump `runtimeVersion` and `npm run native:record`
 - [ ] `.github/workflows/pages.yml`: trigger branch `EXPO` → `main`; Pages source → "GitHub Actions"; allow `main` on the `github-pages` environment
 - [ ] `ios-ipa.yml` / `expo-ci.yml`: trigger branch `EXPO` → `main`
 - [ ] Merge `EXPO` into `main`; retire the `ios` branch, `ios/`, `src/*.js`, `index.html`, `style.css` at the repo root

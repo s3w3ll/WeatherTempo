@@ -3,7 +3,7 @@
     "name": "WeatherTempo",
     "slug": "weathertempo",
     "version": "1.0.0",
-    "runtimeVersion": "2",
+    "runtimeVersion": "3",
     "updates": {
       "url": "https://weathertempo-pws-proxy.forgesync.workers.dev/updates/ios",
       "enabled": true,
@@ -18,7 +18,7 @@
       "bundleIdentifier": "nz.sewell.weathertempo.expo",
       "buildNumber": "1",
       "infoPlist": {
-        "CFBundleDisplayName": "WT Expo",
+        "CFBundleDisplayName": "WeatherTempo",
         "ITSAppUsesNonExemptEncryption": false,
         "UIRequiresFullScreen": false
       },
