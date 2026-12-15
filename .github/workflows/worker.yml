@@ -1,0 +1,52 @@
+name: Deploy Worker (Cloudflare)
+
+# Deploys workers/pws-proxy.js (weathertempo-pws-proxy) with wrangler whenever
+# the Worker changes, so it never lags behind the clients that call it.
+#
+# ONE-TIME SETUP: add two repo secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   Cloudflare dashboard → My Profile → API Tokens →
+#                          "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  Cloudflare dashboard → Workers & Pages → Account ID
+#
+# WEATHER_API stays a Cloudflare secret (wrangler secret put); deploys leave it alone.
+#
+# CUTOVER: when the EXPO branch is merged, add `main` to `branches` below.
+
+on:
+  push:
+    branches: [EXPO]
+    paths: ["workers/**", ".github/workflows/worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-deploy
+  cancel-in-progress: false   # let a running deploy finish; the next one follows
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers
+          # Workers Caching ([cache] in wrangler.toml) needs 4.69+; this is the version deployed by hand.
+          wranglerVersion: "4.94.0"
+          command: deploy
+      - name: Smoke test the live Worker
+        # The extra query parameter skips Cloudflare's cached copy, so this hits the new code.
+        run: |
+          url="https://weathertempo-pws-proxy.forgesync.workers.dev/?location=burwood&deploy=${GITHUB_SHA}"
+          for i in 1 2 3 4 5; do
+            if curl -fsS "$url" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);if(!Array.isArray(j.hourly)||!j.hourly.length)process.exit(1);console.log("ok:",JSON.stringify(j.meta?.sourceStatus))})'; then
+              exit 0
+            fi
+            echo "attempt $i failed; retrying in 10s"; sleep 10
+          done
+          echo "::error::Worker did not return a forecast for Burwood after deploy"
+          exit 1
