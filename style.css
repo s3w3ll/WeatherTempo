@@ -1422,6 +1422,9 @@ body {
   text-align: left;
   transition: background 0.12s;
 }
+.settings-loc-item--child {
+  padding-left: 28px;
+}
 .settings-loc-item:hover {
   background: var(--select-bg-hi);
 }

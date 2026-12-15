@@ -1,6 +1,7 @@
 // Single source of truth for supported locations.
 // tidePort: null = inland (tides panel hidden); string = LINZ port key used by tides.js
-// pwsStation: null = Open-Meteo only; string = TWC PWS station ID (CHC only)
+// pwsStation: null = Open-Meteo only; string = TWC PWS station ID (Burwood only)
+// parent: id of the location this one sits under in the picker (optional)
 
 export const LOCATIONS = [
   {
@@ -188,6 +189,19 @@ export const LOCATIONS = [
     name: "Christchurch",
     region: "New Zealand",
     lat: -43.5321, lon: 172.6362,
+    timezone: "Pacific/Auckland",
+    pwsStation: null,
+    tidePort: "new-brighton",
+    tideLabel: "New Brighton Beach — Tides",
+  },
+  {
+    // Nested under Christchurch: same forecast area, but current conditions
+    // come from the home station instead of the model.
+    id: "burwood",
+    name: "Burwood",
+    region: "Christchurch",
+    parent: "christchurch",
+    lat: -43.4961, lon: 172.6851,
     timezone: "Pacific/Auckland",
     pwsStation: "ICHRIS810",
     tidePort: "new-brighton",

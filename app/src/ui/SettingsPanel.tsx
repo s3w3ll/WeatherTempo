@@ -79,8 +79,9 @@ export function SettingsPanel({ visible, onClose }: { visible: boolean; onClose:
             return (
               <Pressable key={l.id} onPress={() => { setLocationId(l.id); onClose(); }} accessibilityRole="radio"
                 accessibilityState={{ selected: on }}
-                style={[styles.loc, { borderColor: tokens.cardBorder }, on && { backgroundColor: tokens.selectBgHi }]}>
-                <Txt tone={on ? "strong" : "text"} style={[styles.locText, on && styles.bold]}>{l.name}</Txt>
+                style={[styles.loc, { borderColor: tokens.cardBorder }, !!l.parent && styles.locChild, on && { backgroundColor: tokens.selectBgHi }]}>
+                <Txt tone={on ? "strong" : "text"} style={[styles.locText, on && styles.bold]}>{l.parent ? "↳ " : ""}{l.name}</Txt>
+                {!!l.pwsStation && !on && <Txt tone="muted" style={styles.locTag}>My station</Txt>}
                 {on && <Feather name="check" size={18} color={tokens.green} />}
               </Pressable>
             );
@@ -110,6 +111,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12, paddingHorizontal: 12, borderBottomWidth: StyleSheet.hairlineWidth,
   },
   locText: { fontSize: 15 },
+  locChild: { paddingLeft: 28 },
+  locTag: { fontSize: 12 },
   grow: { flex: 1 },
   hint: { fontSize: 12, marginTop: 2 },
 });

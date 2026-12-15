@@ -13,6 +13,8 @@ export interface Location {
   /** null = inland (no tides panel); otherwise a key of TIDE_PORTS. */
   tidePort: string | null;
   tideLabel: string | null;
+  /** Id of the location this one is nested under in the picker (e.g. Burwood → Christchurch). */
+  parent?: string;
 }
 
 /** [name, speed °/h, amplitude m, Greenwich phase °, V0 at J2000 °] */

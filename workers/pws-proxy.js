@@ -5,9 +5,10 @@
  * Accepts ?location=<id> and returns a JSON payload with the same shape as
  * the static data/weather.json produced by the old GitHub Actions pipeline.
  *
- * Christchurch: blends live PWS current obs (env.WEATHER_API secret) with
- *               Open-Meteo hourly/daily forecast.
- * All other NZ locations: Open-Meteo only (current approximated from hourly[0]).
+ * Burwood (nested under Christchurch): blends live PWS current obs from the
+ *               home station (env.WEATHER_API secret) with Open-Meteo forecast.
+ * All other NZ locations, Christchurch included: Open-Meteo only (current
+ *               approximated from hourly[0]).
  *
  * Deploy:
  *   cd workers
@@ -35,7 +36,9 @@ const LOCATIONS = {
   "westport":        { name: "Westport",          lat: -41.7500, lon: 171.5997, pwsStation: null },
   "tekapo":          { name: "Tekapo",            lat: -44.0053, lon: 170.4775, pwsStation: null },
   "franz-josef":     { name: "Franz Josef",       lat: -43.3884, lon: 170.1815, pwsStation: null },
-  "christchurch":    { name: "Christchurch",      lat: -43.5321, lon: 172.6362, pwsStation: "ICHRIS810" },
+  "christchurch":    { name: "Christchurch",      lat: -43.5321, lon: 172.6362, pwsStation: null },
+  // Burwood is Christchurch with the home station (ICHRIS810) for current conditions.
+  "burwood":         { name: "Burwood",           lat: -43.4961, lon: 172.6851, pwsStation: "ICHRIS810" },
   "geraldine":       { name: "Geraldine",         lat: -44.0900, lon: 171.2356, pwsStation: null },
   "timaru":          { name: "Timaru",            lat: -44.3960, lon: 171.2553, pwsStation: null },
   "queenstown":      { name: "Queenstown",        lat: -45.0312, lon: 168.6626, pwsStation: null },
